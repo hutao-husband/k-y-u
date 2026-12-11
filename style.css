@@ -1,0 +1,573 @@
+
+/* =========================
+   1. CÀI ĐẶT CHUNG
+========================= */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    --pink: #c9829d;
+    --dark: #775466;
+    --cream: #fff9f4;
+    --light: #f9e8e9;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    background: var(--cream);
+    color: var(--dark);
+    font-family: 'Quicksand', sans-serif;
+    overflow-x: hidden;
+}
+
+button {
+    font-family: inherit;
+}
+
+/* =========================
+   2. BACKGROUND
+========================= */
+
+.bg {
+    position: fixed;
+    inset: 0;
+    z-index: -2;
+
+    background:
+        radial-gradient(circle at 10% 20%, #f8dce4, transparent 35%),
+        radial-gradient(circle at 90% 80%, #f4e4d7, transparent 40%),
+        #fffaf6;
+}
+
+.grain {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 10;
+    opacity: .12;
+
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.2'/%3E%3C/svg%3E");
+}
+
+/* =========================
+   3. PHONG BÌ
+========================= */
+
+#intro {
+    position: fixed;
+    inset: 0;
+    z-index: 100;
+
+    background: #f9e9e7;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+
+    transition: 1.2s;
+}
+
+#intro.hide {
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+}
+
+.intro-text {
+    font-family: 'Playfair Display', serif;
+    font-size: 25px;
+    font-style: italic;
+    margin-bottom: 35px;
+    color: #9b647c;
+}
+
+.envelope {
+    width: 280px;
+    height: 185px;
+    position: relative;
+    background: #dba9b5;
+    cursor: pointer;
+    border-radius: 5px;
+    box-shadow: 0 15px 40px #b889a466;
+    transition: .5s;
+}
+
+.envelope:hover {
+    transform: translateY(-8px);
+}
+
+.envelope::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: #e9c3c6;
+    clip-path: polygon(0 0, 50% 60%, 100% 0);
+    transform-origin: top;
+    transition: .8s;
+    z-index: 3;
+}
+
+.envelope.open::before {
+    transform: rotateX(180deg);
+}
+
+.envelope::after {
+    content: "♡";
+    position: absolute;
+    top: 55%;
+    left: 50%;
+    transform: translate(-50%,-50%);
+    font-size: 42px;
+    color: white;
+    z-index: 4;
+}
+
+.letter {
+    position: absolute;
+    width: 85%;
+    height: 90%;
+    background: #fffaf3;
+    left: 7.5%;
+    top: 5%;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    font-family: 'Playfair Display', serif;
+    color: #b56e89;
+    font-size: 23px;
+    transition: .8s;
+}
+
+.envelope.open .letter {
+    transform: translateY(-105px);
+}
+
+.click-hint {
+    margin-top: 40px;
+    letter-spacing: 2px;
+    font-size: 12px;
+    animation: blink 1.5s infinite;
+}
+
+@keyframes blink {
+    50% { opacity: .3; }
+}
+
+/* =========================
+   4. NỘI DUNG CHÍNH
+========================= */
+
+#main {
+    opacity: 0;
+    transition: 1.5s;
+}
+
+#main.show {
+    opacity: 1;
+}
+
+section {
+    padding: 90px 20px;
+}
+
+.container {
+    width: 100%;
+    max-width: 950px;
+    margin: auto;
+    text-align: center;
+}
+
+.tag {
+    color: var(--pink);
+    letter-spacing: 5px;
+    font-size: 11px;
+    font-weight: 700;
+    margin-bottom: 22px;
+}
+
+/* =========================
+   5. HERO
+========================= */
+
+h1, h2, h3 {
+    font-family: 'Playfair Display', serif;
+    font-weight: 500;
+}
+
+.hero {
+    min-height: 95vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 60px 20px;
+    position: relative;
+}
+
+.hero h1 {
+    font-size: clamp(50px, 10vw, 100px);
+    color: #b76f89;
+    line-height: 1.15;
+    margin: 20px 0;
+}
+
+.hero h1 span {
+    font-style: italic;
+    display: block;
+    font-size: .75em;
+}
+
+.hero p {
+    line-height: 2;
+    color: #98798a;
+}
+
+.hero-date {
+    margin-top: 35px;
+    display: inline-block;
+    padding: 13px 35px;
+    border-top: 1px solid #d7a5b5;
+    border-bottom: 1px solid #d7a5b5;
+    letter-spacing: 4px;
+    font-size: 14px;
+}
+
+.scroll {
+    position: absolute;
+    bottom: 30px;
+    font-size: 11px;
+    letter-spacing: 3px;
+    animation: float 2s infinite;
+}
+
+@keyframes float {
+    50% { transform: translateY(10px); }
+}
+
+/* =========================
+   6. CÁNH HOA
+========================= */
+
+.flower {
+    position: fixed;
+    top: -40px;
+    pointer-events: none;
+    z-index: 20;
+    animation: fall linear forwards;
+}
+
+@keyframes fall {
+    to {
+        transform: translateY(110vh) rotate(500deg);
+        opacity: 0;
+    }
+}
+
+/* =========================
+   7. THƯ MỜI
+========================= */
+
+.invite-card {
+    background: rgba(255,255,255,.65);
+    border: 1px solid #efd7d8;
+    padding: 55px 35px;
+    border-radius: 180px 180px 15px 15px;
+    max-width: 680px;
+    margin: auto;
+    box-shadow: 0 15px 50px #c99aa51c;
+}
+
+.invite-card h2 {
+    font-size: 44px;
+    color: #b76f89;
+    margin: 15px 0 25px;
+}
+
+.invite-card p {
+    line-height: 2.1;
+    font-size: 15px;
+}
+
+.signature {
+    font-family: 'Playfair Display', serif;
+    font-style: italic;
+    color: #bd7892;
+}
+
+/* =========================
+   8. ALBUM ẢNH
+========================= */
+
+.section-heading {
+    font-size: 43px;
+    color: #b76f89;
+}
+
+.section-description {
+    margin-top: 15px;
+    line-height: 2;
+}
+
+.gallery {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 18px;
+    margin-top: 40px;
+}
+
+.photo {
+    height: 280px;
+    overflow: hidden;
+    border: 7px solid white;
+    box-shadow: 0 8px 25px #a8788225;
+    transform: rotate(-2deg);
+    transition: .5s;
+}
+
+.photo:nth-child(2) {
+    transform: rotate(2deg);
+}
+
+.photo:nth-child(3) {
+    transform: rotate(-1deg);
+}
+
+.photo:hover {
+    transform: rotate(0) translateY(-10px) scale(1.04);
+    z-index: 2;
+}
+
+.photo img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: .5s;
+}
+
+.photo:hover img {
+    transform: scale(1.1);
+}
+
+/* =========================
+   9. ĐẾM NGƯỢC
+========================= */
+
+#countdown-section {
+    background: #f6e5e5;
+}
+
+#countdown {
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+    flex-wrap: wrap;
+    margin-top: 35px;
+}
+
+.time {
+    width: 115px;
+    padding: 23px 10px;
+    background: #fffaf6;
+    border-radius: 12px;
+    box-shadow: 0 5px 20px #a8788215;
+}
+
+.time span {
+    display: block;
+    font-family: 'Playfair Display', serif;
+    font-size: 38px;
+    color: #bb7890;
+}
+
+.time small {
+    letter-spacing: 2px;
+    font-size: 10px;
+}
+
+/* =========================
+   10. TIMELINE
+========================= */
+
+.timeline {
+    max-width: 600px;
+    margin: 45px auto 0;
+    text-align: left;
+    border-left: 2px solid #e6bdc9;
+    padding-left: 30px;
+}
+
+.event {
+    position: relative;
+    margin-bottom: 35px;
+}
+
+.event::before {
+    content: "♡";
+    position: absolute;
+    left: -41px;
+    top: 0;
+    background: #fff8f4;
+    color: #c9829d;
+    font-size: 20px;
+}
+
+.event h3 {
+    color: #b76f89;
+    font-size: 22px;
+    margin-bottom: 8px;
+}
+
+.event p {
+    font-size: 14px;
+    line-height: 1.8;
+}
+
+/* =========================
+   11. EVENT DETAILS
+========================= */
+
+.details {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 18px;
+    margin-top: 35px;
+}
+
+.detail {
+    padding: 30px 15px;
+    background: #fff;
+    border-radius: 15px;
+    border: 1px solid #f0dcdf;
+}
+
+.symbol {
+    font-size: 30px;
+    margin-bottom: 12px;
+}
+
+.detail h3 {
+    color: #b76f89;
+    font-size: 20px;
+    margin-bottom: 10px;
+}
+
+/* =========================
+   12. RSVP
+========================= */
+
+.rsvp {
+    background: #f6e5e5;
+}
+
+.rsvp h2 {
+    font-size: 43px;
+    color: #b76f89;
+    margin-bottom: 20px;
+}
+
+.rsvp p {
+    line-height: 2;
+}
+
+.btn {
+    display: inline-block;
+    background: #c9829d;
+    border: none;
+    color: white;
+    padding: 16px 35px;
+    margin-top: 30px;
+    border-radius: 50px;
+    font-size: 14px;
+    letter-spacing: 1px;
+    cursor: pointer;
+    transition: .4s;
+}
+
+.btn:hover {
+    background: #a85d7b;
+    transform: translateY(-5px);
+    box-shadow: 0 10px 25px #c9829d55;
+}
+
+#response {
+    margin-top: 25px;
+    color: #b76f89;
+}
+
+/* =========================
+   13. FOOTER
+========================= */
+
+footer {
+    text-align: center;
+    padding: 45px 20px;
+    font-family: 'Playfair Display', serif;
+    font-style: italic;
+    color: #b98296;
+}
+
+/* =========================
+   14. MUSIC BUTTON
+========================= */
+
+.music {
+    position: fixed;
+    right: 20px;
+    bottom: 20px;
+    z-index: 30;
+    background: white;
+    border: 1px solid #e9c3d0;
+    color: #b76f89;
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    font-size: 20px;
+    cursor: pointer;
+    box-shadow: 0 5px 15px #0001;
+}
+
+/* =========================
+   15. RESPONSIVE
+========================= */
+
+@media(max-width: 650px) {
+
+    .gallery {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .photo {
+        height: 200px;
+    }
+
+    .photo:last-child {
+        grid-column: span 2;
+        height: 230px;
+    }
+
+    .details {
+        grid-template-columns: 1fr;
+    }
+
+    .invite-card {
+        padding: 45px 20px;
+    }
+
+    .time {
+        width: 85px;
+    }
+
+    .time span {
+        font-size: 29px;
+    }
+}
